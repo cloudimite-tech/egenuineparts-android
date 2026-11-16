@@ -1,16 +1,18 @@
 import React, { useCallback, useState } from 'react';
-import { ActivityIndicator, Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Alert, ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text } from '../components/Themed';
 import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect } from '@react-navigation/native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../navigation/types';
-import { colors, radius, spacing } from '../theme/theme';
+import { colors, radius, spacing, themed } from '../theme/theme';
 import { apiClient } from '../api/client';
 import { FulfillmentStatus, Order, OrderItem } from '../types';
 import { Header } from '../components/Header';
 import { StatusPill } from '../components/StatusPill';
 import { ProductImage } from '../components/ProductImage';
 import { Button } from '../components/Button';
+import { ReportSheet, ReportTarget, reportStyles } from '../components/ReportSheet';
 import { useCartStore } from '../store/cartStore';
 import { toast } from '../store/toastStore';
 import { errorMessage } from '../utils/useRequireAccount';
@@ -29,6 +31,7 @@ export function OrderDetailScreen({ route, navigation }: Props) {
   const [order, setOrder] = useState<Order | null>(null);
   const [reviewed, setReviewed] = useState<string[]>([]);
   const [cancelling, setCancelling] = useState(false);
+  const [report, setReport] = useState<ReportTarget | null>(null);
 
   const load = useCallback(() => {
     apiClient.get<Order>(`/orders/${orderId}`).then((r) => setOrder(r.data)).catch(() => {});
@@ -45,7 +48,7 @@ export function OrderDetailScreen({ route, navigation }: Props) {
     );
   }
 
-  // Group lines by store — each store ships its part of the order separately.
+  // Group lines by store - each store ships its part of the order separately.
   const groups = Object.values(
     order.items.reduce<Record<string, { store: OrderItem['store']; items: OrderItem[] }>>((acc, item) => {
       (acc[item.store.id] ??= { store: item.store, items: [] }).items.push(item);
@@ -161,6 +164,10 @@ export function OrderDetailScreen({ route, navigation }: Props) {
                   </View>
                 </View>
               ))}
+              <TouchableOpacity style={reportStyles.link} onPress={() => setReport({ type: 'STORE', id: store.id, label: 'seller', context: `Order ${orderNumber(order.id)}` })}>
+                <Ionicons name="flag-outline" size={14} color={colors.textMuted} />
+                <Text style={reportStyles.linkText}>Report this seller</Text>
+              </TouchableOpacity>
             </View>
           );
         })}
@@ -172,6 +179,7 @@ export function OrderDetailScreen({ route, navigation }: Props) {
           <Text style={styles.addr}>
             {order.city}
             {order.district ? `, ${order.district}` : ''}
+            {order.postalCode ? ` ${order.postalCode}` : ''}
           </Text>
           {order.contactPhone ? <Text style={[styles.muted, { marginTop: 4 }]}>{order.contactPhone}</Text> : null}
         </View>
@@ -187,6 +195,7 @@ export function OrderDetailScreen({ route, navigation }: Props) {
           <Button title="Cancel order" variant="ghost" onPress={cancel} loading={cancelling} />
         ) : null}
       </ScrollView>
+      <ReportSheet target={report} onClose={() => setReport(null)} />
     </View>
   );
 }
@@ -200,8 +209,8 @@ function Row({ label, value, strong }: { label: string; value: string; strong?: 
   );
 }
 
-const styles = StyleSheet.create({
-  card: { backgroundColor: colors.white, borderRadius: radius.md, padding: spacing.md, marginBottom: spacing.sm + 4 },
+const styles = themed(() => StyleSheet.create({
+  card: { backgroundColor: colors.surface, borderRadius: radius.md, padding: spacing.md, marginBottom: spacing.sm + 4 },
   cardTitle: { fontSize: 16, fontWeight: '800', marginBottom: spacing.sm },
   storeRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   storeName: { fontWeight: '800', fontSize: 15 },
@@ -218,4 +227,4 @@ const styles = StyleSheet.create({
   reviewedText: { color: colors.success, fontWeight: '700', fontSize: 13 },
   addr: { fontSize: 15, color: colors.text, lineHeight: 21 },
   strong: { fontWeight: '900', color: colors.text, fontSize: 16 },
-});
+}));
