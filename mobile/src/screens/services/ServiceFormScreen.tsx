@@ -75,7 +75,7 @@ export function ServiceFormScreen({ route, navigation }: Props) {
   const addPhotos = async (source: 'library' | 'camera') => {
     const room = MAX_PHOTOS - photos.length;
     if (room <= 0) return;
-    const perm = source === 'camera' ? await ImagePicker.requestCameraPermissionsAsync() : await ImagePicker.requestMediaLibraryPermissionsAsync();
+    const perm = source === 'camera' ? await ImagePicker.requestCameraPermissionsAsync() : Platform.OS === 'ios' ? await ImagePicker.requestMediaLibraryPermissionsAsync() : { granted: true }; // Android: system photo picker, no permission
     if (!perm.granted) {
       Alert.alert('Permission needed', `Allow ${source === 'camera' ? 'camera' : 'photo'} access in Settings to add photos.`);
       return;

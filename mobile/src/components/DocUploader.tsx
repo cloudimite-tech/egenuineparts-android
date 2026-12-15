@@ -79,7 +79,8 @@ export function DocUploader({ kind, title, hint, value, onChange, error, allowPd
   };
 
   const fromPhotos = async () => {
-    const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
+    // Android uses the system photo picker, which needs no permission.
+    const perm = Platform.OS === 'ios' ? await ImagePicker.requestMediaLibraryPermissionsAsync() : { granted: true };
     if (!perm.granted) {
       Alert.alert('Photo access needed', 'Allow photo access in Settings to continue.');
       return;

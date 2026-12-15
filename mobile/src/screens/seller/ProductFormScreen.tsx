@@ -163,7 +163,9 @@ export function ProductFormScreen({ route, navigation }: Props) {
     const perm =
       source === 'camera'
         ? await ImagePicker.requestCameraPermissionsAsync()
-        : await ImagePicker.requestMediaLibraryPermissionsAsync();
+        : Platform.OS === 'ios'
+          ? await ImagePicker.requestMediaLibraryPermissionsAsync()
+          : { granted: true }; // Android uses the system photo picker - no permission needed
     if (!perm.granted) {
       Alert.alert('Permission needed', `Allow ${source === 'camera' ? 'camera' : 'photo'} access in Settings to add photos.`);
       return;
