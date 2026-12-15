@@ -15,6 +15,28 @@ async function bootstrap() {
   // from this same origin - so other websites can't call the API from a browser.
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
   app.set('trust proxy', true);
+
+  // Separate addresses for the app's API and the admin panel (same backend).
+  // With ADMIN_HOST set (e.g. admin.autoguide.monolythcode.com):
+  //   https://<ADMIN_HOST>/        -> /admin
+  //   https://<any other host>/admin -> https://<ADMIN_HOST>/admin
+  // The admin panel's API calls (/api/admin/...) are unaffected.
+  const adminHost = process.env.ADMIN_HOST?.trim().toLowerCase();
+  if (adminHost) {
+    app.use((req: any, res: any, next: () => void) => {
+      const host = String(req.hostname || '').toLowerCase();
+      const path = String(req.path || '');
+      if (host === adminHost) {
+        if (path === '/') return res.redirect(302, '/admin');
+        return next();
+      }
+      const local = host === 'localhost' || /^[\d.]+$/.test(host) || host.endsWith('.local');
+      if (!local && (path === '/admin' || path.startsWith('/admin/'))) {
+        return res.redirect(302, `https://${adminHost}${req.originalUrl}`);
+      }
+      next();
+    });
+  }
   // Standard security headers. Page-specific Content-Security-Policy is set
   // by the share pages, legal pages and admin panel themselves.
   // Referrer: OpenStreetMap blocks map tiles requested without one (helmet's
