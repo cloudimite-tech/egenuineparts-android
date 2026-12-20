@@ -1,4 +1,6 @@
-import { Body, Controller, Delete, Get, HttpCode, Param, Patch, Post, UseGuards } from '@nestjs/common';
+import { BadRequestException, Body, Controller, Delete, Get, HttpCode, Param, Patch, Post, UploadedFile, UseGuards, UseInterceptors } from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
+import { memoryStorage } from 'multer';
 import { IsEmail, IsString, Matches, MinLength } from 'class-validator';
 import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
 import { NoGuestGuard } from '../common/guards/no-guest.guard';
@@ -39,6 +41,20 @@ export class UsersController {
   @Patch('me')
   update(@CurrentUser() user: JwtUser, @Body() dto: UpdateProfileDto) {
     return this.users.update(user.sub, dto);
+  }
+
+  // Profile picture: cropped to a square, metadata stripped, stored as JPEG.
+  @Post('me/avatar')
+  @HttpCode(200)
+  @UseInterceptors(FileInterceptor('file', { storage: memoryStorage(), limits: { fileSize: 15 * 1024 * 1024, files: 1 } }))
+  setAvatar(@CurrentUser() user: JwtUser, @UploadedFile() file: any) {
+    if (!file?.buffer?.length) throw new BadRequestException('No photo received.');
+    return this.users.setAvatar(user.sub, file.buffer);
+  }
+
+  @Delete('me/avatar')
+  removeAvatar(@CurrentUser() user: JwtUser) {
+    return this.users.removeAvatar(user.sub);
   }
 
   // Google Play: in-app account deletion. Asks for the password again.

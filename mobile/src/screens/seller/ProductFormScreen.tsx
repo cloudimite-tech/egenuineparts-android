@@ -9,8 +9,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { RootStackParamList } from '../../navigation/types';
 import { colors, radius, spacing, themed } from '../../theme/theme';
 import { apiClient } from '../../api/client';
-import { API_BASE_URL, resolveImageUrl } from '../../api/config';
-import { getAuthToken } from '../../api/authToken';
+import { resolveImageUrl } from '../../api/config';
+import { postForm } from '../../api/postForm';
 import { Category, Condition, Currency, Fitment, Product } from '../../types';
 import { currencySymbol, formatPrice } from '../../utils/format';
 import { toLkr, useConfigStore } from '../../store/configStore';
@@ -38,13 +38,8 @@ async function uploadImage(localUri: string): Promise<string> {
   const ext = (name.split('.').pop() || 'jpg').toLowerCase();
   const form = new FormData();
   form.append('file', { uri: localUri, name, type: `image/${ext === 'jpg' ? 'jpeg' : ext}` } as any);
-  // fetch (not axios) - React Native's fetch handles multipart uploads natively.
-  const res = await fetch(`${API_BASE_URL}/uploads`, {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${getAuthToken()}` },
-    body: form,
-  });
-  const data = await res.json().catch(() => ({}));
+  const res = await postForm('/uploads', form);
+  const data = res.data;
   if (!res.ok) throw new Error(data?.message || 'Upload failed.');
   return data.url as string;
 }

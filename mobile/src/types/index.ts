@@ -34,6 +34,7 @@ export interface Profile {
   city?: string | null;
   district?: string | null;
   postalCode?: string | null;
+  avatarUrl?: string | null;
   sellerStatus: SellerStatus | null;
   emailVerified?: boolean;
   termsAccepted?: boolean;

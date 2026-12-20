@@ -12,6 +12,8 @@
     "db:seed": "ts-node src/db/seed.ts",
     "db:categories": "ts-node src/db/update-categories.ts",
     "admin:create": "ts-node src/db/create-admin.ts",
+    "demo:create": "ts-node src/db/create-demo-accounts.ts",
+    "demo:listings": "ts-node src/db/create-demo-listings.ts",
     "admin:reset-2fa": "ts-node src/db/reset-admin-2fa.ts"
   },
   "dependencies": {

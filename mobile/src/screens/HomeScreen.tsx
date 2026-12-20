@@ -18,6 +18,7 @@ import { useAuthStore } from '../store/authStore';
 import { startSelling } from '../utils/selling';
 import { Logo } from '../components/Logo';
 import { setStatusBarStyle } from 'expo-status-bar';
+import { useThemeStore } from '../store/themeStore';
 import { CategoryIcon } from '../components/CategoryIcon';
 import { EmptyState } from '../components/EmptyState';
 import { VehiclePickerSheet } from '../components/VehiclePickerSheet';
@@ -74,11 +75,14 @@ export function HomeScreen({ navigation }: Props) {
     apiClient.get<ServiceType[]>('/service-types').then((r) => setServiceTypes(r.data)).catch(() => {});
   }, []);
 
+  // Home has a light header in light mode, so it needs dark status-bar icons;
+  // in dark mode the header is dark, so the icons must stay light.
+  const themeMode = useThemeStore((s) => s.mode);
   useFocusEffect(
     useCallback(() => {
-      setStatusBarStyle('dark');
-      return () => setStatusBarStyle('light');
-    }, []),
+      setStatusBarStyle(themeMode === 'dark' ? 'light' : 'dark', true);
+      return () => setStatusBarStyle('light', true);
+    }, [themeMode]),
   );
 
   // The assistant can ask Home to open the vehicle picker.

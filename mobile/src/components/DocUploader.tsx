@@ -5,8 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import * as ImagePicker from 'expo-image-picker';
 import * as DocumentPicker from 'expo-document-picker';
 import { colors, radius, spacing, themed } from '../theme/theme';
-import { API_BASE_URL } from '../api/config';
-import { getAuthToken } from '../api/authToken';
+import { postForm } from '../api/postForm';
 import { toast } from '../store/toastStore';
 import { errorMessage } from '../utils/useRequireAccount';
 
@@ -21,12 +20,8 @@ async function upload(uri: string, name: string, type: string, kind: DocKind, ex
   form.append('file', { uri, name, type } as any);
   form.append('kind', kind);
   for (const [k, v] of Object.entries(extra ?? {})) form.append(k, String(v));
-  const res = await fetch(`${API_BASE_URL}/seller-application/document`, {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${getAuthToken()}` },
-    body: form,
-  });
-  const data = await res.json().catch(() => ({}));
+  const res = await postForm('/seller-application/document', form);
+  const data = res.data;
   if (!res.ok) throw new Error(res.status === 413 ? 'File is too large (max 4 MB).' : data?.message || 'Upload failed.');
   return data as UploadedDoc;
 }

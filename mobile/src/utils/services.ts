@@ -1,6 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { API_BASE_URL } from '../api/config';
-import { getAuthToken } from '../api/authToken';
+import { postForm } from '../api/postForm';
 import { colors } from '../theme/theme';
 import { Appointment } from '../types';
 import { formatPrice } from './format';
@@ -55,12 +54,8 @@ export async function uploadImage(localUri: string): Promise<string> {
   const ext = (name.split('.').pop() || 'jpg').toLowerCase();
   const form = new FormData();
   form.append('file', { uri: localUri, name, type: `image/${ext === 'jpg' ? 'jpeg' : ext}` } as any);
-  const res = await fetch(`${API_BASE_URL}/uploads`, {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${getAuthToken()}` },
-    body: form,
-  });
-  const data = await res.json().catch(() => ({}));
+  const res = await postForm('/uploads', form);
+  const data = res.data;
   if (!res.ok) throw new Error(data?.message || 'Upload failed.');
   return data.url as string;
 }

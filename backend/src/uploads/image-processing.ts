@@ -14,7 +14,8 @@ const MAX_EDGE = 1600;
 const MIN_EDGE = 200;
 const MAX_INPUT_PIXELS = 40_000_000; // ~40 MP; blocks "decompression bomb" images
 
-export async function processProductImage(input: Buffer): Promise<Buffer> {
+/** `square` crops to a centred square of that size (used for profile pictures). */
+export async function processProductImage(input: Buffer, opts: { square?: number } = {}): Promise<Buffer> {
   let img: ReturnType<typeof sharp>;
   let meta: Awaited<ReturnType<ReturnType<typeof sharp>['metadata']>>;
   try {
@@ -32,7 +33,11 @@ export async function processProductImage(input: Buffer): Promise<Buffer> {
   try {
     return await img
       .rotate() // apply EXIF orientation before the EXIF is dropped
-      .resize({ width: MAX_EDGE, height: MAX_EDGE, fit: 'inside', withoutEnlargement: true })
+      .resize(
+        opts.square
+          ? { width: opts.square, height: opts.square, fit: 'cover', position: 'attention' }
+          : { width: MAX_EDGE, height: MAX_EDGE, fit: 'inside', withoutEnlargement: true },
+      )
       .flatten({ background: '#ffffff' }) // transparent PNGs → white, JPEG has no alpha
       .jpeg({ quality: 82, mozjpeg: true })
       .toBuffer();

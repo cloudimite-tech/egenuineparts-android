@@ -1,5 +1,5 @@
-import React, { useCallback } from 'react';
-import { Alert, ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
+import React, { useCallback, useState } from 'react';
+import { Alert, Image, ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Text } from '../components/Themed';
 import { Ionicons } from '@expo/vector-icons';
 import { CompositeScreenProps, useFocusEffect } from '@react-navigation/native';
@@ -16,6 +16,8 @@ import { ThemePreference, useThemeStore } from '../store/themeStore';
 import { useChatStore } from '../store/chatStore';
 import { useVehicleStore, vehicleLabel } from '../store/vehicleStore';
 import { initials } from '../utils/format';
+import { apiClient } from '../api/client';
+import { resolveImageUrl } from '../api/config';
 import { sellerStatusLabel, startSelling } from '../utils/selling';
 
 type Props = CompositeScreenProps<
@@ -28,9 +30,12 @@ export function AccountScreen({ navigation }: Props) {
   const unread = useChatStore((s) => s.unread);
   const vehicle = useVehicleStore((s) => s.vehicle);
 
+  const [supportUnread, setSupportUnread] = useState(0);
   useFocusEffect(
     useCallback(() => {
-      if (!isGuest) refreshProfile().catch(() => {});
+      if (isGuest) return;
+      refreshProfile().catch(() => {});
+      apiClient.get<{ unread: number }>('/support/unread').then((r) => setSupportUnread(r.data.unread)).catch(() => {});
     }, [isGuest]),
   );
 
@@ -67,6 +72,7 @@ export function AccountScreen({ navigation }: Props) {
     ]);
 
   const name = profile?.fullName ?? user?.fullName ?? '';
+  const avatarUri = resolveImageUrl(profile?.avatarUrl);
   const memberSince = profile?.createdAt
     ? new Date(profile.createdAt).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })
     : null;
@@ -74,9 +80,14 @@ export function AccountScreen({ navigation }: Props) {
   return (
     <ScrollView style={{ flex: 1, backgroundColor: colors.bg }} contentContainerStyle={{ paddingBottom: spacing.xl }}>
       <GradientHeader style={styles.hero}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
-          <View style={styles.avatar}>
-            <Text style={styles.avatarText}>{initials(name)}</Text>
+        <TouchableOpacity style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }} onPress={() => navigation.navigate('EditProfile')} activeOpacity={0.85}>
+          <View>
+            <View style={styles.avatar}>
+              {avatarUri ? <Image source={{ uri: avatarUri }} style={styles.avatarImg} /> : <Text style={styles.avatarText}>{initials(name)}</Text>}
+            </View>
+            <View style={styles.avatarEdit}>
+              <Ionicons name="camera" size={12} color={colors.white} />
+            </View>
           </View>
           <View style={{ flex: 1 }}>
             <Text style={styles.name} numberOfLines={1}>
@@ -84,7 +95,11 @@ export function AccountScreen({ navigation }: Props) {
             </Text>
             <Text style={styles.sub}>{memberSince ? `Member since ${memberSince}` : profile?.email}</Text>
           </View>
-        </View>
+          <View style={styles.editBtn}>
+            <Ionicons name="create-outline" size={16} color={colors.white} />
+            <Text style={styles.editText}>Edit</Text>
+          </View>
+        </TouchableOpacity>
         <View style={styles.stats}>
           <Stat value={profile?.counts.orders ?? 0} label="Orders" onPress={() => navigation.navigate('Orders')} />
           <Stat value={profile?.counts.wishlist ?? 0} label="Wishlist" onPress={() => navigation.navigate('Wishlist')} />
@@ -109,7 +124,7 @@ export function AccountScreen({ navigation }: Props) {
       <View style={styles.menu}>
         <MenuItem
           icon="person-circle-outline"
-          label="My details & address"
+          label="Edit profile & address"
           detail={profile?.city ? `${profile.city}${profile.district ? `, ${profile.district}` : ''}` : 'Add address'}
           onPress={() => navigation.navigate('EditProfile')}
         />
@@ -137,7 +152,7 @@ export function AccountScreen({ navigation }: Props) {
         ) : null}
         <MenuItem icon="help-buoy-outline" label="Ask the assistant" detail="Find parts, track orders" onPress={() => navigation.navigate('Assistant')} />
         <MenuItem icon="shield-checkmark-outline" label="Buyer protection" detail="Chats & payments stay in-app" onPress={() => Alert.alert('Buyer protection', 'Keep conversations and payments inside AutoGuide. Sellers are verified, and contact details are blocked in chat so every order stays traceable.')} />
-        <MenuItem icon="help-circle-outline" label="Help & support" onPress={() => Alert.alert('Help & support', 'Email support@monolythcode.com and we’ll get back to you within a day.')} last />
+        <MenuItem icon="help-circle-outline" label="Help & support" detail="Chat with the AutoGuide team" badge={supportUnread} onPress={() => navigation.navigate('Support')} last />
       </View>
 
       <AppearanceCard />
@@ -268,8 +283,12 @@ const styles = themed(() => StyleSheet.create({
     borderBottomWidth: 3,
     borderBottomColor: colors.accent,
   },
-  avatar: { width: 64, height: 64, borderRadius: 32, backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center' },
+  avatar: { width: 64, height: 64, borderRadius: 32, backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   avatarText: { color: colors.accent, fontWeight: '900', fontSize: 22 },
+  avatarImg: { width: 64, height: 64, borderRadius: 32 },
+  avatarEdit: { position: 'absolute', right: -2, bottom: -2, width: 24, height: 24, borderRadius: 12, backgroundColor: colors.accent, borderWidth: 2, borderColor: colors.headerBg, alignItems: 'center', justifyContent: 'center' },
+  editBtn: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 12, paddingVertical: 7, borderRadius: 999, backgroundColor: 'rgba(255,255,255,0.12)' },
+  editText: { color: colors.white, fontSize: 13, fontWeight: '700' },
   name: { color: colors.white, fontSize: 24, fontWeight: '900', letterSpacing: -0.3 },
   sub: { color: '#A1A1AA', marginTop: 2 },
   stats: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.lg },

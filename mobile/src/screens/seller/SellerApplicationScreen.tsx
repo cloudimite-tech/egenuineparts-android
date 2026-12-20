@@ -264,14 +264,14 @@ export function SellerApplicationScreen({ navigation }: Props) {
             <Text style={styles.sameText}>Same as my personal address</Text>
             <Switch value={sameAddress} onValueChange={toggleSame} trackColor={{ true: colors.accent, false: colors.border }} thumbColor={colors.white} />
           </View>
-          <TextField label="Address" placeholder="Shop no. and street" value={addressLine1} onChangeText={setAddressLine1} error={errors.addressLine1} />
+          <TextField label="Address" required placeholder="Shop no. and street" value={addressLine1} onChangeText={setAddressLine1} error={errors.addressLine1} />
           <TextField label="Apartment, lane or landmark" optional value={addressLine2} onChangeText={setAddressLine2} />
           <View style={{ flexDirection: 'row', gap: spacing.sm }}>
             <View style={{ flex: 1 }}>
-              <TextField label="City" placeholder="Matara" value={city} onChangeText={setCity} error={errors.city} />
+              <TextField label="City" required placeholder="Matara" value={city} onChangeText={setCity} error={errors.city} />
             </View>
             <View style={{ flex: 1 }}>
-              <DistrictSelect value={district} onChange={setDistrict} error={errors.district} />
+              <DistrictSelect required value={district} onChange={setDistrict} error={errors.district} />
             </View>
           </View>
           <TextField label="Business phone" prefix="+94" keyboardType="phone-pad" placeholder="41 222 3344" value={phone} onChangeText={setPhone} error={errors.phone} hint="For our verification team only - not shown to buyers." />

@@ -11,9 +11,11 @@ interface Props extends TextInputProps {
   icon?: keyof typeof Ionicons.glyphMap;
   prefix?: string;
   optional?: boolean;
+  /** Shows a red * after the label. */
+  required?: boolean;
 }
 
-export function TextField({ label, hint, error, icon, prefix, optional, secureTextEntry, multiline, style, ...rest }: Props) {
+export function TextField({ label, hint, error, icon, prefix, optional, required, secureTextEntry, multiline, style, ...rest }: Props) {
   const [hidden, setHidden] = useState(!!secureTextEntry);
   const [focused, setFocused] = useState(false);
   return (
@@ -21,6 +23,7 @@ export function TextField({ label, hint, error, icon, prefix, optional, secureTe
       {label ? (
         <Text style={styles.label}>
           {label}
+          {required ? <Text style={styles.required}> *</Text> : null}
           {optional ? <Text style={styles.optional}>  optional</Text> : null}
         </Text>
       ) : null}
@@ -63,6 +66,7 @@ export function TextField({ label, hint, error, icon, prefix, optional, secureTe
 const styles = themed(() => StyleSheet.create({
   label: { fontSize: 13, fontWeight: '700', color: colors.text, marginBottom: 6 },
   optional: { fontWeight: '400', color: colors.textFaint },
+  required: { fontWeight: '800', color: colors.accent },
   box: {
     flexDirection: 'row',
     alignItems: 'center',

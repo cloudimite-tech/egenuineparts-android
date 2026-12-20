@@ -1,8 +1,8 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useRef, useState } from 'react';
 import { ActivityIndicator, ScrollView, StyleSheet, TouchableOpacity, useWindowDimensions, View } from 'react-native';
 import { Text, TextInput } from '../components/Themed';
 import { Ionicons } from '@expo/vector-icons';
-import { CompositeScreenProps } from '@react-navigation/native';
+import { CompositeScreenProps, useFocusEffect } from '@react-navigation/native';
 import { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { MainTabParamList, RootStackParamList } from '../navigation/types';
@@ -33,19 +33,22 @@ export function CategoriesScreen({ navigation }: Props) {
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
 
+  const loaded = useRef(false);
+  // Reloads every time the tab is opened, so product counts stay current.
+  // The spinner only shows on the first load; later refreshes are silent.
   const load = useCallback(() => {
-    setLoading(true);
     setFailed(false);
     apiClient
       .get<Category[]>('/categories')
       .then(({ data }) => {
+        loaded.current = true;
         setCategories(data);
         setSelectedId((cur) => cur ?? data[0]?.id ?? null);
       })
-      .catch(() => setFailed(true))
+      .catch(() => { if (!loaded.current) setFailed(true); })
       .finally(() => setLoading(false));
   }, []);
-  useEffect(load, [load]);
+  useFocusEffect(load);
 
   const open = (c: Category) => {
     setCategory(c.id, c.name);

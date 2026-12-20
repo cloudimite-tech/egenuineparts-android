@@ -7,8 +7,10 @@ import {
   Patch,
   Post,
   Query,
+  Req,
   UseGuards,
 } from '@nestjs/common';
+import { logSearch } from './search-log';
 import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
 import { NoGuestGuard } from '../common/guards/no-guest.guard';
 import { CurrentUser, JwtUser } from '../common/decorators/current-user.decorator';
@@ -26,8 +28,13 @@ export class ProductsController {
 
   // Public: guests can browse the full catalog without signing in.
   @Get()
-  list(@Query() query: ProductQueryDto) {
-    return this.products.list(query);
+  async list(@Query() query: ProductQueryDto, @Req() req: any) {
+    const result = await this.products.list(query);
+    // Only free-text searches from the catalogue (not a store page) are reported.
+    if (query.q && !query.storeId) {
+      await logSearch(query.q, result.length, String(req.ip ?? ''), String(req.headers?.['user-agent'] ?? ''));
+    }
+    return result;
   }
 
   // Declared before ':id' so "mine" isn't treated as a product id.

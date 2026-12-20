@@ -42,6 +42,9 @@ export type RootStackParamList = {
   ServiceForm: { serviceId?: string } | undefined;
   // account
   EditProfile: undefined;
+  Support: undefined;
+  NewSupportTicket: { category?: 'ACCOUNT' | 'ORDER' | 'SELLER' | 'APPOINTMENT' | 'TECHNICAL' | 'OTHER'; subject?: string } | undefined;
+  SupportTicket: { ticketId: string };
   // account security
   VerifyEmail: { email: string; sent?: boolean };
   ForgotPassword: { email?: string } | undefined;

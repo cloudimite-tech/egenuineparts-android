@@ -2,7 +2,7 @@ import { BadRequestException, Injectable, NotFoundException, UnauthorizedExcepti
 import { JwtService } from '@nestjs/jwt';
 import { and, count, desc, eq, ilike, inArray, isNull, lt, or, sql } from 'drizzle-orm';
 import { db } from '../db/client';
-import { adminAudit, conversations, emailCodes, messages, orders, products, rateLimits, reports, reviews, sellerDocuments, services, serviceTypeRequests, stores, users, categoryRequests } from '../db/schema';
+import { adminAudit, conversations, emailCodes, messages, orders, products, rateLimits, reports, reviews, sellerDocuments, services, serviceTypeRequests, stores, users, categoryRequests, supportTickets } from '../db/schema';
 import { audit } from './audit';
 import { forgetSession } from '../security/session-check';
 import { eraseAccount } from '../users/account-deletion';
@@ -58,12 +58,13 @@ export class AdminService {
     const [[openReports]] = await Promise.all([db.select({ n: count() }).from(reports).where(eq(reports.status, 'OPEN'))]);
     const byStatus = await db.select({ status: stores.status, n: count() }).from(stores).groupBy(stores.status);
     const byRole = await db.select({ role: users.role, n: count() }).from(users).groupBy(users.role);
-    const [[p], [o], [sv], [sr], [cr]] = await Promise.all([
+    const [[p], [o], [sv], [sr], [cr], [st]] = await Promise.all([
       db.select({ n: count() }).from(products).where(eq(products.isActive, true)),
       db.select({ n: count() }).from(orders),
       db.select({ n: count() }).from(services).where(eq(services.isActive, true)),
       db.select({ n: count() }).from(serviceTypeRequests).where(eq(serviceTypeRequests.status, 'PENDING')),
       db.select({ n: count() }).from(categoryRequests).where(eq(categoryRequests.status, 'PENDING')),
+      db.select({ n: count() }).from(supportTickets).where(eq(supportTickets.status, 'OPEN')),
     ]);
     const s = Object.fromEntries(byStatus.map((r) => [r.status, Number(r.n)]));
     const r = Object.fromEntries(byRole.map((x) => [x.role, Number(x.n)]));
@@ -76,6 +77,7 @@ export class AdminService {
       services: Number(sv.n),
       serviceRequests: Number(sr.n),
       categoryRequests: Number(cr.n),
+      supportOpen: Number(st.n),
     };
   }
 

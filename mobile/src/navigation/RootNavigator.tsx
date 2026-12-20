@@ -39,6 +39,9 @@ import { SellerOrdersScreen } from '../screens/seller/SellerOrdersScreen';
 import { SellerGateScreen } from '../screens/seller/SellerGateScreen';
 import { SellerApplicationScreen } from '../screens/seller/SellerApplicationScreen';
 import { EditProfileScreen } from '../screens/EditProfileScreen';
+import { SupportScreen } from '../screens/SupportScreen';
+import { NewSupportTicketScreen } from '../screens/NewSupportTicketScreen';
+import { SupportTicketScreen } from '../screens/SupportTicketScreen';
 import { VerifyEmailScreen } from '../screens/VerifyEmailScreen';
 import { ForgotPasswordScreen } from '../screens/ForgotPasswordScreen';
 import { DeleteAccountScreen } from '../screens/DeleteAccountScreen';
@@ -245,6 +248,9 @@ export function RootNavigator() {
         <Stack.Screen name="ProductForm" component={ProductFormScreen} />
         <Stack.Screen name="SellerOrders" component={SellerOrdersScreen} />
         <Stack.Screen name="EditProfile" component={EditProfileScreen} />
+        <Stack.Screen name="Support" component={SupportScreen} />
+        <Stack.Screen name="NewSupportTicket" component={NewSupportTicketScreen} />
+        <Stack.Screen name="SupportTicket" component={SupportTicketScreen} />
         <Stack.Screen name="SellerGate" component={SellerGateScreen} />
         <Stack.Screen name="SellerApplication" component={SellerApplicationScreen} />
         <Stack.Screen name="VerifyEmail" component={VerifyEmailScreen} />

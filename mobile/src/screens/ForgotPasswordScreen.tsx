@@ -20,6 +20,7 @@ export function ForgotPasswordScreen({ route, navigation }: Props) {
   const [email, setEmail] = useState(route.params?.email ?? '');
   const [code, setCode] = useState('');
   const [password, setPassword] = useState('');
+  const [repeat, setRepeat] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -40,6 +41,7 @@ export function ForgotPasswordScreen({ route, navigation }: Props) {
   const reset = async () => {
     if (!/^\d{6}$/.test(code)) return setError('Enter the 6-digit code from the email.');
     if (password.length < 8) return setError('Use at least 8 characters for your new password.');
+    if (repeat !== password) return setError('Passwords don’t match.');
     setError(null);
     setLoading(true);
     try {
@@ -73,7 +75,8 @@ export function ForgotPasswordScreen({ route, navigation }: Props) {
               If an account exists for <Text style={{ fontWeight: '800', color: colors.text }}>{email}</Text>, we’ve emailed a code. It expires in 10 minutes.
             </Text>
             <TextField label="Code" keyboardType="number-pad" maxLength={6} autoComplete="one-time-code" textContentType="oneTimeCode" value={code} onChangeText={(t) => setCode(t.replace(/\D/g, ''))} />
-            <TextField label="New password" placeholder="At least 8 characters" secureTextEntry value={password} onChangeText={setPassword} error={error} />
+            <TextField label="New password" placeholder="At least 8 characters" secureTextEntry autoComplete="password-new" value={password} onChangeText={setPassword} />
+            <TextField label="Confirm new password" secureTextEntry autoComplete="password-new" value={repeat} onChangeText={setRepeat} error={error ?? undefined} />
             <Button title="Change password" onPress={reset} loading={loading} />
             <Text style={{ color: colors.textMuted, fontSize: 12, marginTop: spacing.md, textAlign: 'center' }}>
               Changing your password signs you out on all other devices.

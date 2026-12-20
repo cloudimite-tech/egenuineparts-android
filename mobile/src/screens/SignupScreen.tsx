@@ -33,6 +33,7 @@ export function SignupScreen({ route, navigation }: Props) {
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [addressLine1, setAddressLine1] = useState('');
   const [addressLine2, setAddressLine2] = useState('');
   const [city, setCity] = useState('');
@@ -50,6 +51,8 @@ export function SignupScreen({ route, navigation }: Props) {
     if (!/^\S+@\S+\.\S+$/.test(email.trim())) e.email = 'Enter a valid email.';
     if (!isValidSlPhone(phone)) e.phone = 'Enter a valid Sri Lankan mobile number.';
     if (password.length < 8) e.password = 'Use at least 8 characters.';
+    if (!confirmPassword) e.confirmPassword = 'Re-enter your password.';
+    else if (confirmPassword !== password) e.confirmPassword = 'Passwords don’t match.';
     if (addressLine1.trim().length < 3) e.addressLine1 = 'Enter your house number and street.';
     if (city.trim().length < 2) e.city = 'Enter your city.';
     if (!district) e.district = 'Choose your district.';
@@ -105,7 +108,7 @@ export function SignupScreen({ route, navigation }: Props) {
         <TextField label="Full name" placeholder="Kasun Perera" value={fullName} onChangeText={setFullName} error={errors.fullName} autoComplete="name" />
         <TextField label="Email" placeholder="you@example.com" autoCapitalize="none" keyboardType="email-address" value={email} onChangeText={setEmail} error={errors.email} autoComplete="email" />
         <TextField label="Mobile number" prefix="+94" placeholder="77 123 4567" keyboardType="phone-pad" value={phone} onChangeText={setPhone} error={errors.phone} hint="For delivery updates. Never shown to other users in chat." />
-        <TextField label="Password" placeholder="At least 8 characters" secureTextEntry value={password} onChangeText={setPassword} error={errors.password} />
+        <TextField label="Password" placeholder="At least 8 characters" secureTextEntry autoComplete="password-new" value={password} onChangeText={setPassword} error={errors.password} />
         {password ? (
           <View style={{ marginTop: -8, marginBottom: spacing.md }}>
             <View style={styles.meter}>
@@ -116,19 +119,28 @@ export function SignupScreen({ route, navigation }: Props) {
             <Text style={styles.meterText}>Strength: {STRENGTH[pwScore]}</Text>
           </View>
         ) : null}
+        <TextField
+          label="Confirm password"
+          placeholder="Type your password again"
+          secureTextEntry
+          autoComplete="password-new"
+          value={confirmPassword}
+          onChangeText={setConfirmPassword}
+          error={confirmPassword && confirmPassword === password ? undefined : confirmPassword && !password.startsWith(confirmPassword) ? 'Passwords don’t match.' : errors.confirmPassword}
+        />
 
         <Text style={styles.section}>{isSeller ? 'Your address' : 'Delivery address'}</Text>
-        <TextField label="Address" placeholder="House no. and street" value={addressLine1} onChangeText={setAddressLine1} error={errors.addressLine1} autoComplete="street-address" />
+        <TextField label="Address" required placeholder="House no. and street" value={addressLine1} onChangeText={setAddressLine1} error={errors.addressLine1} autoComplete="street-address" />
         <TextField label="Apartment, lane or landmark" optional placeholder="Near the temple, 2nd lane…" value={addressLine2} onChangeText={setAddressLine2} />
         <View style={{ flexDirection: 'row', gap: spacing.sm }}>
           <View style={{ flex: 1 }}>
-            <TextField label="City" placeholder="Nugegoda" value={city} onChangeText={setCity} error={errors.city} />
+            <TextField label="City" required placeholder="Nugegoda" value={city} onChangeText={setCity} error={errors.city} />
           </View>
           <View style={{ flex: 1 }}>
-            <DistrictSelect value={district} onChange={setDistrict} error={errors.district} />
+            <DistrictSelect required value={district} onChange={setDistrict} error={errors.district} />
           </View>
         </View>
-        <TextField label="Postal code" placeholder="10250" keyboardType="number-pad" maxLength={5} value={postalCode} onChangeText={(t) => setPostalCode(t.replace(/\D/g, '').slice(0, 5))} error={errors.postalCode} />
+        <TextField label="Postal code" required placeholder="10250" keyboardType="number-pad" maxLength={5} value={postalCode} onChangeText={(t) => setPostalCode(t.replace(/\D/g, '').slice(0, 5))} error={errors.postalCode} />
 
         <TouchableOpacity style={styles.agree} onPress={() => setAgreed((a) => !a)} activeOpacity={0.8}>
           <Ionicons name={agreed ? 'checkbox' : 'square-outline'} size={22} color={agreed ? colors.accent : errors.terms ? colors.accent : colors.textMuted} />

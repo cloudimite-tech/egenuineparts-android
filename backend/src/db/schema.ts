@@ -11,6 +11,7 @@ import {
   primaryKey,
   customType,
   doublePrecision,
+  index,
 } from 'drizzle-orm/pg-core';
 import { relations } from 'drizzle-orm';
 import { createId } from '../common/id';
@@ -56,6 +57,8 @@ export const users = pgTable('users', {
   city: varchar('city', { length: 100 }),
   district: varchar('district', { length: 100 }),
   postalCode: varchar('postal_code', { length: 10 }),
+  // Profile picture (public Blob URL, or /uploads/... locally).
+  avatarUrl: text('avatar_url'),
   // ---- account security ----
   emailVerifiedAt: timestamp('email_verified_at'),
   termsAcceptedAt: timestamp('terms_accepted_at'),
@@ -362,6 +365,45 @@ export const adminSessions = pgTable('admin_sessions', {
   lastSeenAt: timestamp('last_seen_at').notNull().defaultNow(),
   expiresAt: timestamp('expires_at').notNull(),
   revokedAt: timestamp('revoked_at'),
+});
+
+// Catalogue searches, for the admin "top searched" and "searches with no
+// results" reports. `client` is a short hash of IP + device (never the raw
+// IP) used only to skip repeats of the same search.
+export const searchLogs = pgTable(
+  'search_logs',
+  {
+    id: id(),
+    query: varchar('query', { length: 120 }).notNull(),
+    resultCount: integer('result_count').notNull().default(0),
+    client: varchar('client', { length: 24 }),
+    createdAt: timestamp('created_at').notNull().defaultNow(),
+  },
+  (t) => ({ byTime: index('search_logs_created_idx').on(t.createdAt) }),
+);
+
+// In-app support: a user opens a ticket and chats with the AutoGuide team.
+// OPEN = waiting for support, ANSWERED = waiting for the user, CLOSED = done.
+export const supportStatusEnum = pgEnum('support_status', ['OPEN', 'ANSWERED', 'CLOSED']);
+export const supportTickets = pgTable('support_tickets', {
+  id: id(),
+  userId: text('user_id').notNull().references(() => users.id),
+  // ACCOUNT | ORDER | SELLER | APPOINTMENT | TECHNICAL | OTHER
+  category: varchar('category', { length: 20 }).notNull().default('OTHER'),
+  subject: varchar('subject', { length: 150 }).notNull(),
+  status: supportStatusEnum('status').notNull().default('OPEN'),
+  userLastReadAt: timestamp('user_last_read_at'),
+  adminLastReadAt: timestamp('admin_last_read_at'),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+  updatedAt: timestamp('updated_at').notNull().defaultNow(),
+});
+export const supportMessages = pgTable('support_messages', {
+  id: id(),
+  ticketId: text('ticket_id').notNull().references(() => supportTickets.id),
+  senderId: text('sender_id').notNull().references(() => users.id),
+  fromSupport: boolean('from_support').notNull().default(false),
+  body: text('body').notNull(),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
 });
 
 // ---- relations (for query-builder joins) ----

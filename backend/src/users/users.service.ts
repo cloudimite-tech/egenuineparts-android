@@ -4,6 +4,8 @@ import { db } from '../db/client';
 import { orders, reviews, stores, userBlocks, users, wishlistItems } from '../db/schema';
 import { sellerStatusFor } from '../common/seller-access';
 import { UpdateProfileDto } from './dto/update-profile.dto';
+import { processProductImage } from '../uploads/image-processing';
+import { removeImage, storeImage } from '../uploads/store-image';
 
 @Injectable()
 export class UsersService {
@@ -45,6 +47,22 @@ export class UsersService {
     if (dto.district !== undefined) patch.district = dto.district;
     if (dto.postalCode !== undefined) patch.postalCode = dto.postalCode.trim();
     if (Object.keys(patch).length) await db.update(users).set(patch).where(eq(users.id, userId));
+    return this.me(userId);
+  }
+
+  async setAvatar(userId: string, input: Buffer) {
+    const user = await db.query.users.findFirst({ where: eq(users.id, userId), columns: { avatarUrl: true } });
+    const jpeg = await processProductImage(input, { square: 512 });
+    const url = await storeImage('avatars', jpeg);
+    await db.update(users).set({ avatarUrl: url }).where(eq(users.id, userId));
+    await removeImage(user?.avatarUrl);
+    return this.me(userId);
+  }
+
+  async removeAvatar(userId: string) {
+    const user = await db.query.users.findFirst({ where: eq(users.id, userId), columns: { avatarUrl: true } });
+    await db.update(users).set({ avatarUrl: null }).where(eq(users.id, userId));
+    await removeImage(user?.avatarUrl);
     return this.me(userId);
   }
 

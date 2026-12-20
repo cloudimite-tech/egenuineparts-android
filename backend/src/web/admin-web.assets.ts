@@ -259,6 +259,23 @@ html,body{transition:background-color .2s}
 .theme-btn svg{transition:transform .3s}.theme-btn:hover svg{transform:rotate(20deg)}
 .theme-seg{display:inline-flex;gap:6px;flex-wrap:wrap}.theme-seg button{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:12px;padding:10px 16px;font:600 13.5px Inter,sans-serif;cursor:pointer}
 .theme-seg button.on{border-color:var(--red);box-shadow:0 0 0 3px var(--red-50)}
+.delta{font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 7px;display:inline-block}.delta.up{background:var(--ok-bg);color:var(--ok)}.delta.down{background:var(--bad-bg);color:var(--bad)}.delta.flat{background:var(--grey-bg);color:var(--muted)}
+.kpi-sub{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.kpi-sub span:not(.delta){font-size:11.5px;color:var(--faint)}
+.chart{width:100%;height:220px;display:block}.chart .bars rect{fill:var(--red);opacity:.88;transition:opacity .15s}.chart .bars rect:hover{opacity:1;fill:var(--red-600)}
+.chart .grid line{stroke:var(--line-2);stroke-width:1}.chart text{font:11px Inter,sans-serif;fill:var(--faint)}.chart .ax{font-size:10px}
+.an-grid{margin-bottom:18px}.an-grid>.card{min-width:0}
+.table.rank td,.table.rank th{padding-top:10px;padding-bottom:10px}.table .r{text-align:right}.table tr.click{cursor:pointer}.table tr.click:hover td{background:var(--hover)}
+.rk{display:inline-flex;width:24px;height:24px;border-radius:8px;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:var(--grey-bg);color:var(--muted)}.rk.top{background:var(--red-50);color:var(--red)}
+.hbars{display:flex;flex-direction:column;gap:14px}.hb-top{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:6px}.hb-top span{color:var(--muted);white-space:nowrap}
+.hb-track{height:8px;border-radius:999px;background:var(--grey-bg);overflow:hidden}.hb-track i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--red),#FF6B61)}
+.list-item small.clip{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;color:var(--faint)}
+.thread{max-height:56vh;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:12px;background:var(--surface-2);border-radius:var(--r-lg) var(--r-lg) 0 0}
+.bub{max-width:78%;display:flex;flex-direction:column}.bub.them{align-self:flex-start}.bub.me{align-self:flex-end;align-items:flex-end}
+.bub-b{padding:10px 14px;border-radius:16px;white-space:pre-wrap;word-wrap:break-word;line-height:1.45}.bub.them .bub-b{background:var(--card);border:1px solid var(--line);border-bottom-left-radius:5px}
+.bub.me .bub-b{background:var(--navy-800);color:#fff;border-bottom-right-radius:5px}.bub-t{font-size:11px;color:var(--faint);margin-top:4px;padding:0 4px}
+.reply{padding:16px;border-top:1px solid var(--line-2)}.reply textarea{min-height:96px;resize:vertical}.reply-f{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+html[data-theme=dark] .bub.me .bub-b{background:#F1EEEE;color:#111}
+.tk-info .kv{grid-template-columns:110px minmax(0,1fr)}.tk-info .kv>div{overflow-wrap:anywhere;min-width:0}
 `;
 
 export const ADMIN_JS = `
@@ -343,7 +360,14 @@ export const ADMIN_JS = `
     sun: '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>',
     moon: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
     monitor: '<rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>',
-    plus: '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>'
+    plus: '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
+    chart: '<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>',
+    trend: '<polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>',
+    download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+    tag2: '<path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/>',
+    heart: '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',
+    life: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="4.93" y1="4.93" x2="9.17" y2="9.17"/><line x1="14.83" y1="14.83" x2="19.07" y2="19.07"/><line x1="14.83" y1="9.17" x2="19.07" y2="4.93"/><line x1="4.93" y1="19.07" x2="9.17" y2="14.83"/>',
+    send: '<line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>'
   };
   function ic(name, cls) { return '<svg class="i' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true">' + (I[name] || '') + '</svg>'; }
 
@@ -580,20 +604,21 @@ export const ADMIN_JS = `
   }
 
   // ---------- layout & routing ----------
-  var TITLES = { overview: 'Overview', applications: 'Seller applications', application: 'Seller applications', reports: 'Reports', services: 'Services', categories: 'Product categories', users: 'Users', audit: 'Audit log', settings: 'Settings' };
+  var TITLES = { overview: 'Overview', applications: 'Seller applications', application: 'Seller applications', reports: 'Reports', services: 'Services', categories: 'Product categories', users: 'Users', audit: 'Audit log', settings: 'Settings', analytics: 'Analytics', support: 'Support', ticket: 'Support' };
   function navItem(id, icon, label, count) {
-    var active = state.view === id || (id === 'applications' && state.view === 'application');
+    var active = state.view === id || (id === 'applications' && state.view === 'application') || (id === 'support' && state.view === 'ticket');
     return '<a href="#/' + id + '" data-go="' + id + '" class="' + (active ? 'active' : '') + '">' + ic(icon) + '<span>' + label + '</span>' + (count ? '<span class="count" data-count="' + id + '">' + esc(count) + '</span>' : '') + '</a>';
   }
   function shell(content) {
     var s = state.stats || { sellers: {}, openReports: 0 };
     var a = state.admin || {};
     var crumbs = '<span>Admin</span>' + ic('chev') + '<b style="color:var(--text);font-weight:600">' + esc(TITLES[state.view] || '') + '</b>';
+    if (state.view === 'ticket') crumbs = '<span>Admin</span>' + ic('chev') + '<a href="#/support">Support</a>' + ic('chev') + '<b style="color:var(--text);font-weight:600">Request</b>';
     if (state.view === 'application') crumbs = '<span>Admin</span>' + ic('chev') + '<a href="#/applications">Seller applications</a>' + ic('chev') + '<b style="color:var(--text);font-weight:600">Review</b>';
     app.innerHTML = '<div class="shell" id="shell"><div class="scrim" id="scrim"></div><aside class="side">' +
       '<div class="side-brand"><img src="/admin/logo-mark.png" alt=""><div><b>AutoGuide</b><small>ADMIN</small></div></div>' +
-      '<nav class="nav"><div class="nav-label">WORKSPACE</div>' + navItem('overview', 'grid', 'Overview') + navItem('applications', 'store', 'Seller applications', s.sellers.PENDING) +
-      navItem('reports', 'flag', 'Reports', s.openReports) + navItem('services', 'tool', 'Services', s.serviceRequests) + navItem('categories', 'pkg', 'Categories', s.categoryRequests) + navItem('users', 'users', 'Users') +
+      '<nav class="nav"><div class="nav-label">WORKSPACE</div>' + navItem('overview', 'grid', 'Overview') + navItem('analytics', 'chart', 'Analytics') + navItem('applications', 'store', 'Seller applications', s.sellers.PENDING) +
+      navItem('reports', 'flag', 'Reports', s.openReports) + navItem('support', 'life', 'Support', s.supportOpen) + navItem('services', 'tool', 'Services', s.serviceRequests) + navItem('categories', 'pkg', 'Categories', s.categoryRequests) + navItem('users', 'users', 'Users') +
       '<div class="nav-label">SYSTEM</div>' + navItem('audit', 'history', 'Audit log') + navItem('settings', 'settings', 'Settings') + '</nav>' +
       '<div class="side-user">' + av(a.fullName || a.email) + '<div class="who"><b>' + esc(a.fullName || 'Administrator') + '</b><span>' + esc(a.email || '') + '</span></div><button class="icon-btn" id="signout" title="Sign out" aria-label="Sign out">' + ic('logout') + '</button></div></aside>' +
       '<div class="main"><header class="topbar"><button class="icon-btn menu-btn" id="menu" aria-label="Menu">' + ic('menu') + '</button><div class="crumbs">' + crumbs + '</div><div class="grow"></div>' +
@@ -641,7 +666,7 @@ export const ADMIN_JS = `
     lastStats = Date.now();
     api('/admin/stats').then(function (s) {
       state.stats = s;
-      [['applications', s.sellers.PENDING], ['reports', s.openReports], ['services', s.serviceRequests], ['categories', s.categoryRequests]].forEach(function (x) {
+      [['applications', s.sellers.PENDING], ['reports', s.openReports], ['services', s.serviceRequests], ['categories', s.categoryRequests], ['support', s.supportOpen]].forEach(function (x) {
         var a = app.querySelector('.nav a[data-go="' + x[0] + '"]'); if (!a) return;
         var c = a.querySelector('.count');
         if (!x[1]) { if (c) c.remove(); return; }
@@ -662,6 +687,9 @@ export const ADMIN_JS = `
     if (view === 'users') return usersView(arg || '');
     if (view === 'audit') return auditView();
     if (view === 'settings') return settingsView();
+    if (view === 'analytics') return analyticsView(arg);
+    if (view === 'support') return supportView(arg || 'OPEN');
+    if (view === 'ticket') return ticketView(arg);
   }
 
   // ---------- overview ----------
@@ -719,6 +747,232 @@ export const ADMIN_JS = `
         go(t[0], t[1]);
       });
     });
+  }
+
+  // ---------- analytics ----------
+  var SUPPORT_CAT = { ACCOUNT: 'Account', ORDER: 'Order', SELLER: 'Selling', APPOINTMENT: 'Appointment', TECHNICAL: 'App problem', OTHER: 'Other' };
+  var ORDER_STATUS = { PENDING: ['#E08A1E', 'Pending'], PAID: ['#2D58D6', 'Confirmed'], SHIPPED: ['#6D3FD1', 'Shipped'], DELIVERED: ['#0F7B58', 'Delivered'], CANCELLED: ['#C21D2E', 'Cancelled'] };
+  function lkr(v) { return 'Rs. ' + Math.round(Number(v || 0)).toLocaleString('en-LK'); }
+  function lkrShort(v) { v = Number(v || 0); return v >= 1e6 ? 'Rs. ' + (v / 1e6).toFixed(1) + 'M' : v >= 1e3 ? 'Rs. ' + (v / 1e3).toFixed(v >= 1e4 ? 0 : 1) + 'k' : 'Rs. ' + Math.round(v); }
+  function delta(cur, prev) {
+    cur = Number(cur || 0); prev = Number(prev || 0);
+    if (!prev && !cur) return '<span class="delta flat">No change</span>';
+    if (!prev) return '<span class="delta up">New</span>';
+    var p = Math.round((cur - prev) / prev * 100);
+    if (p === 0) return '<span class="delta flat">Same as before</span>';
+    return '<span class="delta ' + (p > 0 ? 'up' : 'down') + '">' + (p > 0 ? '▲ ' : '▼ ') + Math.abs(p) + '%</span>';
+  }
+  function rankTable(cols, rows, emptyIcon, emptyTitle, emptyText) {
+    if (!rows.length) return empty(emptyIcon, emptyTitle, emptyText);
+    return '<div class="table-wrap"><table class="table rank"><thead><tr><th style="width:34px">#</th>' + cols.map(function (c) { return '<th' + (c.r ? ' class="r"' : '') + (c.hide ? ' class="hide-sm"' : '') + '>' + esc(c.h) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      rows.map(function (row, i) {
+        return '<tr' + (row._attr || '') + '><td><span class="rk' + (i < 3 ? ' top' : '') + '">' + (i + 1) + '</span></td>' + cols.map(function (c) { return '<td' + (c.r ? ' class="r nowrap"' : '') + (c.hide ? ' class="hide-sm"' : '') + '>' + c.v(row) + '</td>'; }).join('') + '</tr>';
+      }).join('') + '</tbody></table></div>';
+  }
+  function chartSvg(series, days) {
+    var byDay = {}; series.forEach(function (d) { byDay[d.day] = d; });
+    var pts = [], end = new Date(), n = Math.min(days, 120);
+    for (var i = n - 1; i >= 0; i--) {
+      var dt = new Date(end.getTime() + 5.5 * 3600000 - i * 86400000).toISOString().slice(0, 10);
+      pts.push(byDay[dt] || { day: dt, orders: 0, revenue: 0 });
+    }
+    var max = Math.max.apply(null, pts.map(function (p) { return p.revenue; }).concat([1]));
+    var W = 1000, H = 220, pad = 28, bw = (W - pad) / pts.length;
+    var bars = pts.map(function (p, i) {
+      var h = Math.max(p.revenue ? 3 : 0, (p.revenue / max) * (H - 40));
+      var x = pad + i * bw + bw * 0.18, w = Math.max(bw * 0.64, 1.5);
+      return '<rect x="' + x.toFixed(1) + '" y="' + (H - 20 - h).toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="' + Math.min(4, w / 2).toFixed(1) + '"><title>' + esc(day(p.day)) + ': ' + esc(lkr(p.revenue)) + ' · ' + p.orders + (p.orders === 1 ? ' order' : ' orders') + '</title></rect>';
+    }).join('');
+    var step = Math.max(1, Math.ceil(pts.length / 8));
+    var labels = pts.map(function (p, i) {
+      var last = i === pts.length - 1;
+      if (last ? (i % step !== 0 && i % step < step / 2) : i % step) return '';
+      return '<text x="' + (pad + i * bw + bw / 2).toFixed(1) + '" y="' + (H - 4) + '" text-anchor="middle">' + esc(new Date(p.day).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })) + '</text>';
+    }).join('');
+    var grid = [0.25, 0.5, 0.75, 1].map(function (f) { var y = (H - 20 - f * (H - 40)).toFixed(1); return '<line x1="' + pad + '" x2="' + W + '" y1="' + y + '" y2="' + y + '"/><text class="ax" x="0" y="' + (Number(y) + 4) + '">' + esc(lkrShort(max * f)) + '</text>'; }).join('');
+    return '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="Revenue per day"><g class="grid">' + grid + '</g><g class="bars">' + bars + '</g><g class="lbl">' + labels + '</g></svg>';
+  }
+  function toCsv(rows, cols) {
+    var nl = String.fromCharCode(10);
+    function cell(v) { v = String(v == null ? '' : v); return /[",]/.test(v) || v.indexOf(nl) >= 0 ? '"' + v.replace(/"/g, '""') + '"' : v; }
+    return [cols.map(function (c) { return cell(c[0]); }).join(',')].concat(rows.map(function (r) { return cols.map(function (c) { return cell(c[1](r)); }).join(','); })).join(nl);
+  }
+  function download(name, text) {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv' }));
+    a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  function analyticsView(arg) {
+    var parts = String(arg || '30').split('~');
+    var days = Number(parts[0]) || 30, storeId = parts[1] || '';
+    var periods = [[7, '7 days'], [30, '30 days'], [90, '90 days'], [365, '12 months']];
+    shell(pageHead('Analytics', 'Sales, demand and searches across AutoGuide. Cancelled orders never count as sales.',
+      '<button class="btn btn-ghost" id="an-csv" disabled>' + ic('download') + ' Export CSV</button>') +
+      '<div class="toolbar"><div class="seg">' + periods.map(function (p) { return '<button data-days="' + p[0] + '" class="' + (p[0] === days ? 'on' : '') + '">' + p[1] + '</button>'; }).join('') + '</div>' +
+      '<select class="input" id="an-store" style="max-width:280px"><option value="">All sellers</option></select><div class="grow"></div><span class="hint" id="an-range" style="margin:0"></span></div>' +
+      '<div id="an-body">' + skRows(5) + '</div>');
+    on('[data-days]', 'click', function (e) { go('analytics', e.currentTarget.getAttribute('data-days') + (storeId ? '~' + storeId : '')); });
+    api('/admin/analytics?days=' + days + (storeId ? '&storeId=' + encodeURIComponent(storeId) : '')).then(function (r) {
+      var sel = $('#an-store'); if (!sel) return;
+      sel.innerHTML = '<option value="">All sellers</option>' + r.stores.map(function (s) { return '<option value="' + esc(s.id) + '"' + (s.id === storeId ? ' selected' : '') + '>' + esc(s.name) + '</option>'; }).join('');
+      sel.addEventListener('change', function () { go('analytics', days + (sel.value ? '~' + sel.value : '')); });
+      var storeName = storeId ? ((r.stores.filter(function (s) { return s.id === storeId; })[0] || {}).name || 'This seller') : '';
+      $('#an-range').textContent = day(r.from) + ' – ' + day(r.to) + (storeName ? ' · ' + storeName : '');
+      var c = r.current, p = r.previous;
+      function kpi(icon, tone, value, label, cur, prev, sub) {
+        return '<div class="card stat"><div class="tile ' + tone + '">' + ic(icon) + '</div><div style="min-width:0"><div class="v">' + esc(value) + '</div><div class="l">' + esc(label) + '</div><div class="kpi-sub">' + delta(cur, prev) + (sub ? ' <span>' + esc(sub) + '</span>' : '') + '</div></div></div>';
+      }
+      var kpis = '<div class="stats">' +
+        kpi('trend', 't-ok', lkrShort(c.revenue), storeName ? 'Seller revenue' : 'Sales (GMV)', c.revenue, p.revenue) +
+        kpi('cart', 't-navy', c.orders.toLocaleString(), 'Orders', c.orders, p.orders, c.cancelRate ? c.cancelRate + '% cancelled' : '') +
+        kpi('pkg', 't-info', c.itemsSold.toLocaleString(), 'Items sold', c.itemsSold, p.itemsSold) +
+        kpi('tag2', 't-warn', lkrShort(c.avgOrderValue), 'Average order', c.avgOrderValue, p.avgOrderValue) +
+        (storeId ? kpi('users', 't-info', c.buyers.toLocaleString(), 'Customers', c.buyers, p.buyers) : kpi('users', 't-info', c.newBuyers.toLocaleString(), 'New buyers', c.newBuyers, p.newBuyers)) +
+        (storeId ? '' : kpi('store', 't-navy', c.newSellers.toLocaleString(), 'New seller sign-ups', c.newSellers, p.newSellers)) +
+        kpi('cal', 't-ok', c.appointments.toLocaleString(), 'Service bookings', c.appointments, p.appointments, c.appointmentsCompleted + ' completed') +
+        (storeId ? '' : kpi('search', 't-red', c.searches.toLocaleString(), 'Searches', c.searches, p.searches)) + '</div>';
+      var chart = '<div class="card" style="margin-bottom:18px"><div class="card-head"><h3>' + ic('trend') + ' Revenue per day</h3><span class="tag">' + esc(lkr(c.revenue)) + '</span></div><div class="card-pad" style="padding-top:12px">' +
+        (r.salesByDay.length ? chartSvg(r.salesByDay, r.days) : empty('trend', 'No sales in this period', 'Orders will show here as they come in.')) + '</div></div>';
+      function card(icon, title, body, right) { return '<div class="card"><div class="card-head"><h3>' + ic(icon) + ' ' + esc(title) + '</h3>' + (right || '') + '</div>' + body + '</div>'; }
+      var products = card('pkg', storeName ? 'Top selling items · ' + storeName : 'Top selling items', rankTable([
+        { h: 'Item', v: function (x) { return '<b>' + esc(x.title) + '</b><div class="sub">' + esc(x.brand) + (storeId ? '' : ' · ' + esc(x.storeName)) + '</div>'; } },
+        { h: 'Sold', r: 1, v: function (x) { return esc(x.qty.toLocaleString()); } },
+        { h: 'Revenue', r: 1, v: function (x) { return esc(lkr(x.revenue)); } }
+      ], r.topProducts, 'pkg', 'No sales yet', 'Best sellers appear once orders are placed.'));
+      var sellers = storeId
+        ? card('chart', 'Order status', statusBars(r.statusBreakdown))
+        : card('store', 'Top sellers', rankTable([
+          { h: 'Store', v: function (x) { return '<b>' + esc(x.name) + '</b><div class="sub">' + esc(x.district || '') + ' · ' + x.orders + (x.orders === 1 ? ' order' : ' orders') + '</div>'; } },
+          { h: 'Items', r: 1, hide: 1, v: function (x) { return esc(x.qty.toLocaleString()); } },
+          { h: 'Revenue', r: 1, v: function (x) { return esc(lkr(x.revenue)); } }
+        ], r.topSellers.map(function (x) { x._attr = ' class="click" data-store="' + esc(x.id) + '" title="See this seller’s report"'; return x; }), 'store', 'No seller sales yet', ''), '<span class="hint" style="margin:0">Click a seller for their report</span>');
+      var searches = card('search', 'Most searched', rankTable([
+        { h: 'Search', v: function (x) { return '<b>' + esc(x.query) + '</b>'; } },
+        { h: 'Times', r: 1, v: function (x) { return esc(x.count.toLocaleString()); } },
+        { h: 'Avg results', r: 1, hide: 1, v: function (x) { return x.avgResults ? esc(x.avgResults) : '<span class="badge b-bad">0</span>'; } }
+      ], r.topSearches, 'search', 'No searches yet', 'What buyers type in the search bar shows up here.'));
+      var missing = card('alertc', 'Searches with no results', rankTable([
+        { h: 'Search', v: function (x) { return '<b>' + esc(x.query) + '</b><div class="sub">Last ' + esc(ago(x.lastAt)) + '</div>'; } },
+        { h: 'Times', r: 1, v: function (x) { return esc(x.count.toLocaleString()); } }
+      ], r.zeroResultSearches, 'okc', 'Nothing missing', 'Every search found at least one item.'), '<span class="hint" style="margin:0">Parts buyers want that nobody lists</span>');
+      var cats = card('grid', 'Sales by category', barsList(r.topCategories.map(function (x) { return [x.name, x.revenue, lkr(x.revenue) + ' · ' + x.qty + ' sold']; }), 'grid', 'No category sales yet'));
+      var districts = card('pin', 'Orders by district', barsList(r.ordersByDistrict.map(function (x) { return [x.district, x.orders, x.orders + (x.orders === 1 ? ' order' : ' orders') + ' · ' + lkr(x.revenue)]; }), 'pin', 'No orders yet'));
+      var wish = card('heart', 'Most wishlisted', rankTable([
+        { h: 'Item', v: function (x) { return '<b>' + esc(x.title) + '</b>' + (storeId ? '' : '<div class="sub">' + esc(x.storeName) + '</div>'); } },
+        { h: 'Saves', r: 1, v: function (x) { return esc(x.count); } }
+      ], r.topWishlisted, 'heart', 'No wishlists yet', ''));
+      var svcs = card('tool', 'Most booked services', rankTable([
+        { h: 'Service', v: function (x) { return '<b>' + esc(x.title) + '</b><div class="sub">' + esc(x.type) + (storeId ? '' : ' · ' + esc(x.storeName)) + '</div>'; } },
+        { h: 'Bookings', r: 1, v: function (x) { return esc(x.count) + '<div class="sub">' + esc(x.completed) + ' done</div>'; } }
+      ], r.topServices, 'tool', 'No bookings yet', ''));
+      var rated = card('star', 'Top rated items', rankTable([
+        { h: 'Item', v: function (x) { return '<b>' + esc(x.title) + '</b>' + (storeId ? '' : '<div class="sub">' + esc(x.storeName) + '</div>'); } },
+        { h: 'Rating', r: 1, v: function (x) { return '★ ' + esc(x.rating.toFixed(1)) + '<div class="sub">' + x.reviews + (x.reviews === 1 ? ' review' : ' reviews') + '</div>'; } }
+      ], r.topRated, 'star', 'No reviews yet', ''));
+      var stock = card('alert', 'Low stock', rankTable([
+        { h: 'Item', v: function (x) { return '<b>' + esc(x.title) + '</b>' + (storeId ? '' : '<div class="sub">' + esc(x.storeName) + '</div>'); } },
+        { h: 'Left', r: 1, v: function (x) { return x.stock ? '<span class="badge b-warn">' + x.stock + '</span>' : '<span class="badge b-bad">Out</span>'; } }
+      ], r.lowStock, 'okc', 'Stock looks healthy', 'Items with 3 or fewer left show here.'));
+      $('#an-body').innerHTML = kpis + chart +
+        '<div class="grid2 an-grid">' + products + sellers + '</div>' +
+        '<div class="grid2 an-grid">' + searches + missing + '</div>' +
+        '<div class="grid2 an-grid">' + cats + districts + '</div>' +
+        (storeId ? '' : '<div class="grid2 an-grid">' + card('chart', 'Order status', statusBars(r.statusBreakdown)) + svcs + '</div>') +
+        '<div class="grid2 an-grid">' + wish + (storeId ? svcs : rated) + '</div>' +
+        '<div class="grid2 an-grid">' + stock + (storeId ? rated : '') + '</div>';
+      app.querySelectorAll('[data-store]').forEach(function (tr) { tr.addEventListener('click', function () { go('analytics', days + '~' + tr.getAttribute('data-store')); }); });
+      var csv = $('#an-csv');
+      csv.disabled = false;
+      csv.addEventListener('click', function () {
+        var nl = String.fromCharCode(10);
+        var out = '# AutoGuide analytics, ' + day(r.from) + ' to ' + day(r.to) + (storeName ? ', ' + storeName : '') + nl + nl +
+          '# Top selling items' + nl + toCsv(r.topProducts, [['Item', function (x) { return x.title; }], ['Brand', function (x) { return x.brand; }], ['Store', function (x) { return x.storeName; }], ['Sold', function (x) { return x.qty; }], ['Orders', function (x) { return x.orders; }], ['Revenue LKR', function (x) { return x.revenue; }]]) + nl + nl +
+          (storeId ? '' : '# Top sellers' + nl + toCsv(r.topSellers, [['Store', function (x) { return x.name; }], ['District', function (x) { return x.district; }], ['Orders', function (x) { return x.orders; }], ['Items', function (x) { return x.qty; }], ['Revenue LKR', function (x) { return x.revenue; }]]) + nl + nl) +
+          '# Most searched' + nl + toCsv(r.topSearches, [['Search', function (x) { return x.query; }], ['Times', function (x) { return x.count; }], ['Average results', function (x) { return x.avgResults; }]]) + nl + nl +
+          '# Searches with no results' + nl + toCsv(r.zeroResultSearches, [['Search', function (x) { return x.query; }], ['Times', function (x) { return x.count; }]]) + nl + nl +
+          '# Revenue per day' + nl + toCsv(r.salesByDay, [['Day', function (x) { return x.day; }], ['Orders', function (x) { return x.orders; }], ['Revenue LKR', function (x) { return x.revenue; }]]) + nl;
+        download('autoguide-analytics-' + new Date().toISOString().slice(0, 10) + '.csv', out);
+      });
+    }).catch(function (e) { var b = $('#an-body'); if (b) b.innerHTML = errBox(e.message); });
+  }
+  function barsList(items, icon, emptyTitle) {
+    if (!items.length) return empty(icon, emptyTitle, '');
+    var max = Math.max.apply(null, items.map(function (x) { return Number(x[1]) || 0; }).concat([1]));
+    return '<div class="card-pad hbars">' + items.map(function (x) {
+      return '<div class="hb"><div class="hb-top"><b>' + esc(x[0]) + '</b><span>' + esc(x[2]) + '</span></div><div class="hb-track"><i style="width:' + Math.max(2, (Number(x[1]) || 0) / max * 100).toFixed(1) + '%"></i></div></div>';
+    }).join('') + '</div>';
+  }
+  function statusBars(rows) {
+    var total = rows.reduce(function (a, x) { return a + x.count; }, 0);
+    if (!total) return empty('chart', 'No orders yet', '');
+    var order = ['PENDING', 'PAID', 'SHIPPED', 'DELIVERED', 'CANCELLED'];
+    var by = {}; rows.forEach(function (x) { by[x.status] = x.count; });
+    return '<div class="card-pad"><div class="bar">' + order.map(function (k) { var n = by[k] || 0; return n ? '<span style="width:' + (n / total * 100) + '%;background:' + ORDER_STATUS[k][0] + '" title="' + ORDER_STATUS[k][1] + ': ' + n + '"></span>' : ''; }).join('') + '</div>' +
+      '<div class="legend">' + order.map(function (k) { return '<div><i style="background:' + ORDER_STATUS[k][0] + '"></i>' + ORDER_STATUS[k][1] + '<b>' + (by[k] || 0) + '</b></div>'; }).join('') + '</div><div class="hint" style="margin-top:12px">Counted per order line, so an order from two sellers counts twice.</div></div>';
+  }
+
+  // ---------- support ----------
+  var SUPPORT_BADGE = { OPEN: ['b-warn', 'Waiting for us'], ANSWERED: ['b-info', 'Waiting for user'], CLOSED: ['b-grey', 'Closed'] };
+  function supportBadge(s) { var b = SUPPORT_BADGE[s] || ['b-grey', s]; return '<span class="badge ' + b[0] + '">' + b[1] + '</span>'; }
+  function supportView(status) {
+    status = status || 'OPEN';
+    var tabs = [['OPEN', 'Waiting for us'], ['ANSWERED', 'Waiting for user'], ['CLOSED', 'Closed']];
+    shell(pageHead('Support', 'Requests from buyers and sellers in the app. Replies are emailed to the user and appear in their Help & support screen.') +
+      '<div class="toolbar"><div class="seg" id="sup-tabs">' + tabs.map(function (t) { return '<button data-st="' + t[0] + '" class="' + (t[0] === status ? 'on' : '') + '">' + t[1] + '<span class="n" data-n="' + t[0] + '">·</span></button>'; }).join('') + '</div></div><div id="list">' + skRows(5) + '</div>');
+    on('[data-st]', 'click', function (e) { go('support', e.currentTarget.getAttribute('data-st')); });
+    api('/admin/support/counts').then(function (c) { Object.keys(c).forEach(function (k) { var n = app.querySelector('[data-n="' + k + '"]'); if (n) n.textContent = c[k]; }); }).catch(function () {});
+    api('/admin/support?status=' + status).then(function (rows) {
+      var el = $('#list'); if (!el) return;
+      if (!rows.length) { el.innerHTML = '<div class="card">' + empty(status === 'OPEN' ? 'okc' : 'life', status === 'OPEN' ? 'No one is waiting' : 'Nothing here', status === 'OPEN' ? 'New support requests from the app will appear here.' : '') + '</div>'; return; }
+      el.innerHTML = '<div class="card">' + rows.map(function (t) {
+        var last = t.lastMessage || {};
+        return '<div class="list-item" data-ticket="' + esc(t.id) + '">' + av(t.user.storeName || t.user.name) + '<div class="grow" style="min-width:0"><b>' + esc(t.subject) + (t.unread ? ' <span class="badge b-bad" style="font-size:10.5px;padding:1px 7px">' + t.unread + ' new</span>' : '') + '</b>' +
+          '<small>' + esc(t.user.name) + (t.user.storeName ? ' · ' + esc(t.user.storeName) : '') + ' · ' + esc(SUPPORT_CAT[t.category] || t.category) + '</small>' +
+          '<small class="clip">' + (last.fromSupport ? 'You: ' : '') + esc(last.body || '') + '</small></div><div style="text-align:right">' + supportBadge(t.status) + '<small style="display:block;margin-top:4px">' + esc(ago(t.updatedAt)) + '</small></div>' + ic('chev', 'chev') + '</div>';
+      }).join('') + '</div>';
+      app.querySelectorAll('[data-ticket]').forEach(function (n) { n.addEventListener('click', function () { go('ticket', n.getAttribute('data-ticket')); }); });
+    }).catch(function (e) { var el = $('#list'); if (el) el.innerHTML = errBox(e.message); });
+  }
+  function ticketView(id) {
+    shell('<a class="back" href="#/support">' + ic('back') + ' All support requests</a><div id="tk">' + skRows(4) + '</div>');
+    api('/admin/support/' + encodeURIComponent(id)).then(drawTicket).catch(function (e) { var el = $('#tk'); if (el) el.innerHTML = errBox(e.message); });
+  }
+  function drawTicket(t) {
+    var el = $('#tk'); if (!el) return;
+    var u = t.user || {};
+    var thread = t.messages.map(function (m) {
+      return '<div class="bub ' + (m.fromSupport ? 'me' : 'them') + '"><div class="bub-b">' + esc(m.body) + '</div><div class="bub-t">' + (m.fromSupport ? 'AutoGuide support' : esc(u.fullName || 'User')) + ' · ' + esc(when(m.createdAt)) + '</div></div>';
+    }).join('');
+    var info = '<div class="card card-pad tk-info"><div class="person" style="margin-bottom:14px">' + av(u.fullName) + '<div><b>' + esc(u.fullName || 'Deleted user') + '</b><div class="sub">' + esc(cap(u.role || '')) + (t.store ? ' · ' + esc(t.store.name) : '') + '</div></div></div>' +
+      '<div class="kv"><div class="k">Email</div><div>' + esc(u.email || '-') + '</div><div class="k">Phone</div><div>' + esc(u.phone || '-') + '</div><div class="k">Location</div><div>' + esc(joinAddr([u.city, u.district]) || '-') + '</div>' +
+      '<div class="k">Member since</div><div>' + esc(day(u.createdAt)) + '</div>' + (t.store ? '<div class="k">Store</div><div>' + esc(t.store.name) + ' ' + badge(t.store.status) + '</div>' : '') + (u.bannedAt ? '<div class="k">Status</div><div>' + badge('BANNED') + '</div>' : '') + '</div>' +
+      '<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-ghost btn-sm" id="tk-user">' + ic('user') + ' Find in Users</button>' +
+      (t.status === 'CLOSED' ? '<button class="btn btn-ghost btn-sm" id="tk-reopen">' + ic('refresh') + ' Reopen</button>' : '<button class="btn btn-ghost btn-sm" id="tk-close">' + ic('check') + ' Mark as closed</button>') + '</div></div>';
+    el.innerHTML = '<div class="page-head"><div><h1>' + esc(t.subject) + '</h1><p>' + esc(SUPPORT_CAT[t.category] || t.category) + ' · opened ' + esc(when(t.createdAt)) + ' · ' + supportBadge(t.status) + '</p></div></div>' +
+      '<div class="detail"><div class="card"><div class="thread" id="thread">' + thread + '</div>' +
+      '<form class="reply" id="reply"><textarea class="input" id="reply-body" maxlength="4000" placeholder="Write a reply to ' + esc((u.fullName || 'the user').split(' ')[0]) + '…" required></textarea>' +
+      '<div class="reply-f"><span class="hint" style="margin:0">The user gets an email and sees the reply in the app.</span><div class="grow"></div><button type="button" class="btn btn-ghost" id="send-close">' + ic('check') + ' Send & close</button><button class="btn btn-primary">' + ic('send') + ' Send reply</button></div></form></div>' + info + '</div>';
+    var th = $('#thread'); if (th) th.scrollTop = th.scrollHeight;
+    function send(close, btn) {
+      var body = $('#reply-body').value.trim();
+      if (!body) { $('#reply-body').focus(); return; }
+      var done = busy(btn);
+      api('/admin/support/' + encodeURIComponent(t.id) + '/messages', { method: 'POST', body: { body: body, close: close } })
+        .then(function (nt) { toast(close ? 'Reply sent and request closed' : 'Reply sent'); drawTicket(nt); state.stats = null; refreshStats(); })
+        .catch(function (e) { done(); toast(e.message, 'bad'); });
+    }
+    $('#reply').addEventListener('submit', function (e) { e.preventDefault(); send(false, e.submitter || $('#reply .btn-primary')); });
+    $('#send-close').addEventListener('click', function (e) { send(true, e.currentTarget); });
+    function setStatus(s, btn) {
+      var done = busy(btn);
+      api('/admin/support/' + encodeURIComponent(t.id) + '/status', { method: 'POST', body: { status: s } })
+        .then(function (nt) { toast(s === 'CLOSED' ? 'Request closed' : 'Request reopened'); drawTicket(nt); })
+        .catch(function (e) { done(); toast(e.message, 'bad'); });
+    }
+    var cl = $('#tk-close'); if (cl) cl.addEventListener('click', function (e) { setStatus('CLOSED', e.currentTarget); });
+    var ro = $('#tk-reopen'); if (ro) ro.addEventListener('click', function (e) { setStatus('OPEN', e.currentTarget); });
+    $('#tk-user').addEventListener('click', function () { go('users', u.email || ''); });
   }
 
   // ---------- services: types + sellers' requests ----------

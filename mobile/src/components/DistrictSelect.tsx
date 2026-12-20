@@ -7,11 +7,14 @@ import { SheetModal } from './SheetModal';
 import { SRI_LANKA_DISTRICTS } from '../utils/format';
 
 // Field-styled button that opens a list of Sri Lanka's 25 districts.
-export function DistrictSelect({ value, onChange, error, label = 'District' }: { value: string; onChange: (d: string) => void; error?: string; label?: string }) {
+export function DistrictSelect({ value, onChange, error, label = 'District', required }: { value: string; onChange: (d: string) => void; error?: string; label?: string; required?: boolean }) {
   const [open, setOpen] = useState(false);
   return (
     <View style={{ marginBottom: spacing.md }}>
-      <Text style={styles.label}>{label}</Text>
+      <Text style={styles.label}>
+        {label}
+        {required ? <Text style={{ color: colors.accent, fontWeight: '800' }}> *</Text> : null}
+      </Text>
       <TouchableOpacity style={[styles.select, !!error && { borderColor: colors.accent }]} onPress={() => setOpen(true)}>
         <Text style={[styles.text, !value && { color: colors.textFaint }]}>{value || 'Select district'}</Text>
         <Ionicons name="chevron-down" size={18} color={colors.textMuted} />
